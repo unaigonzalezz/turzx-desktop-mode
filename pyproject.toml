@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "turzx-monitor"
+dynamic = ["version"]
+description = "Use a Turing / TURZX USB smart screen (e.g. the 9.2\" bar) as an extended Windows monitor"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+keywords = ["turing smart screen", "turzx", "usb display", "virtual monitor", "windows"]
+classifiers = [
+    "Environment :: Win32 (MS Windows)",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Hardware",
+]
+dependencies = [
+    "pyusb>=1.2",
+    "libusb-package>=1.0.26",
+    "pycryptodome>=3.18",
+    "mss>=9.0",
+    "pillow>=10.1",
+    "pystray>=0.19",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+turzx-monitor = "turzx_monitor.cli:main"
+
+[project.gui-scripts]
+turzx-monitor-gui = "turzx_monitor.cli:gui_main"
+
+[project.urls]
+Source = "https://github.com/unaigonzalezz/turzx-monitor"
+
+[tool.hatch.version]
+path = "src/turzx_monitor/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/turzx_monitor"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
