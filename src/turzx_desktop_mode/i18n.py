@@ -38,6 +38,14 @@ _STRINGS: dict[str, dict[str, str]] = {
         "preview": "Preview",
         "tray.show": "Settings", "tray.quit": "Quit", "tray.brightness": "Brightness",
         "already_running": "TURZX Desktop Mode is already running (see the tray icon).",
+        "tab.support": "Support",
+        "support.text": "If you enjoy this project, you can support its development by buying me a coffee \u2615 "
+                        "or starring the project on GitHub \u2b50.",
+        "support.thanks": "Every coffee and every star helps me continue improving the app, adding new features, "
+                          "and maintaining future updates.",
+        "support.kofi": "Buy me a coffee on Ko-fi", "support.star": "Star this project on GitHub",
+        "support.contribute": "Found a bug or have an idea? The code is open source and contributions are welcome.",
+        "support.repo": "Contribute on GitHub", "support.issue": "Report an issue",
     },
 }
 

@@ -6,13 +6,14 @@ import os
 import queue
 import threading
 import tkinter as tk
+import webbrowser
 from pathlib import Path
 from tkinter import ttk
 from typing import Callable
 
 from PIL import ImageTk
 
-from . import capture, vdd, winutil
+from . import KOFI_URL, REPO_URL, __version__, capture, vdd, winutil
 from .config import AppConfig, default_config_path
 from .i18n import t
 from .protocol import MODELS
@@ -187,6 +188,30 @@ class SettingsWindow:
             row=2, column=0, columnspan=2, sticky="w", **pad)
         ttk.Button(f, text=t("open_folder"), command=self._open_folder).grid(row=3, column=0, columnspan=2,
                                                                              sticky="w", **pad)
+
+        f = ttk.Frame(nb, padding=8)
+        nb.add(f, text=t("tab.support"))
+        ttk.Label(f, text=t("support.text"), wraplength=580, justify="left").grid(
+            row=0, column=0, columnspan=2, sticky="w", **pad)
+        ttk.Label(f, text=t("support.thanks"), wraplength=580, justify="left", foreground="#555").grid(
+            row=1, column=0, columnspan=2, sticky="w", **pad)
+        links = ttk.Frame(f)
+        links.grid(row=2, column=0, columnspan=2, sticky="w", **pad)
+        ttk.Button(links, text="\u2615 " + t("support.kofi"), command=lambda: webbrowser.open(KOFI_URL)).grid(
+            row=0, column=0, padx=(0, 6))
+        ttk.Button(links, text="\u2b50 " + t("support.star"), command=lambda: webbrowser.open(REPO_URL)).grid(
+            row=0, column=1, padx=6)
+        ttk.Separator(f).grid(row=3, column=0, columnspan=2, sticky="ew", pady=10)
+        ttk.Label(f, text=t("support.contribute"), wraplength=580, justify="left").grid(
+            row=4, column=0, columnspan=2, sticky="w", **pad)
+        contrib = ttk.Frame(f)
+        contrib.grid(row=5, column=0, columnspan=2, sticky="w", **pad)
+        ttk.Button(contrib, text=t("support.repo"), command=lambda: webbrowser.open(REPO_URL)).grid(
+            row=0, column=0, padx=(0, 6))
+        ttk.Button(contrib, text=t("support.issue"),
+                   command=lambda: webbrowser.open(REPO_URL + "/issues/new")).grid(row=0, column=1, padx=6)
+        ttk.Label(f, text=f"{t('app_title')} {__version__} - MIT", foreground="#888").grid(
+            row=6, column=0, columnspan=2, sticky="w", **pad)
 
     def _scale(self, parent, var: tk.IntVar, lo: int, hi: int, row: int) -> None:
         label = ttk.Label(parent, width=4)

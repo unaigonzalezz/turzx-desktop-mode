@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+import webbrowser
 from typing import Callable
 
 import pystray
 
-from . import winutil
+from . import KOFI_URL, winutil
 from .i18n import t
 from .service import MonitorService
 
@@ -29,6 +30,7 @@ class TrayIcon:
             pystray.MenuItem(t("tray.brightness"),
                              pystray.Menu(*[brightness_item(b) for b in (10, 25, 50, 75, 100)])),
             pystray.Menu.SEPARATOR,
+            pystray.MenuItem("\u2615 " + t("support.kofi"), lambda icon, item: webbrowser.open(KOFI_URL)),
             pystray.MenuItem(t("tray.quit"), ui(on_quit)),
         )
         self.icon = pystray.Icon("turzx-desktop-mode", winutil.app_icon(64, False), t("app_title"), menu)
