@@ -41,3 +41,8 @@ def test_encode_frame_rotates_to_native():
     jpeg = capture.encode_frame(view, 270, 80)
     assert Image.open(io.BytesIO(jpeg)).size == (462, 1920)
 
+
+def test_pick_monitor_survives_instance_change():
+    ms = [mon("ABC0001#5&1&UID1", 1920, 1080, primary=True), mon("MTT1337#1&28a6823a&2&UID256", 1920, 462, virtual=True)]
+    found = capture.pick_monitor(ms, "MTT1337#1&28a6823a&1&UID256", (1920, 462))
+    assert found.key == "MTT1337#1&28a6823a&2&UID256"

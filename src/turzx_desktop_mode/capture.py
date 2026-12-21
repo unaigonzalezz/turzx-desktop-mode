@@ -121,7 +121,12 @@ def list_monitors() -> list[Monitor]:
 def pick_monitor(monitors: list[Monitor], wanted: str, view_size: tuple[int, int]) -> Monitor | None:
     # "auto" prefers a virtual display, then any monitor with the panel's size or aspect ratio
     if wanted and wanted != "auto":
-        return next((m for m in monitors if m.key == wanted or m.device == wanted), None)
+        exact = next((m for m in monitors if m.key == wanted or m.device == wanted), None)
+        if exact:
+            return exact
+        # windows changes the instance part of the key when a driver restarts: match the model instead
+        hardware_id = wanted.split("#")[0]
+        return next((m for m in monitors if m.hardware_id and m.hardware_id == hardware_id), None)
     w, h = view_size
     ratio = w / h
 
