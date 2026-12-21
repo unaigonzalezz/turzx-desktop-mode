@@ -1,10 +1,34 @@
-# TURZX Monitor
+<h1 align="center">TURZX Desktop Mode</h1>
 
-Use a **Turing / TURZX USB smart screen** (like the 9.2" 1920x462 bar) as a real **extended Windows
-monitor**: drag windows onto it, play videos, put a browser or a dashboard on it.
+<p align="center">
+  <b>Use your TURZX / Turing USB smart screen as a real extended Windows monitor.</b>
+</p>
 
-The vendor app and AIDA64 can only show sensor panels and media on these screens. TURZX Monitor
-turns them into a regular monitor by combining:
+<p align="center">
+  <a href="#why">Why</a> -
+  <a href="#supported-screens">Supported screens</a> -
+  <a href="#install">Install</a> -
+  <a href="#usage">Usage</a> -
+  <a href="#support">Support</a> -
+  <a href="#contributing">Contributing</a> -
+  <a href="#acknowledgements">Acknowledgements</a> -
+  <a href="#license">License</a>
+</p>
+
+<p align="center">
+  <img src="./docs/screenshot.png" alt="TURZX Desktop Mode settings window">
+</p>
+
+Drag windows onto the screen, play videos, put a browser, Spotify or a dashboard on it, just like
+any other monitor.
+
+## Why
+
+The official TURZX software has a **Desktop Mode** that turns some of its screens into a normal
+monitor, such as the **8.8"** model. The **9.2" bar (1920x462) has no native Desktop Mode**: the
+vendor app and AIDA64 can only show sensor panels, images and videos on it.
+
+TURZX Desktop Mode adds that missing mode by combining:
 
 1. **[Virtual Display Driver](https://github.com/VirtualDrivers/Virtual-Display-Driver)** (open source),
    which adds a virtual monitor with the screen's resolution to Windows.
@@ -28,23 +52,23 @@ Older serial models (3.5", 5" rev C, 8.8" rev C...) use a different protocol and
 Requires Windows 10/11 and Python 3.10+.
 
 ```powershell
-git clone https://github.com/unaigonzalezz/turzx-monitor
-cd turzx-monitor
+git clone https://github.com/unaigonzalezz/turzx-desktop-mode
+cd turzx-desktop-mode
 python -m venv .venv
 .venv\Scripts\pip install .
-.venv\Scripts\turzx-monitor-gui
+.venv\Scripts\turzx-desktop-mode-gui
 ```
 
 Then, in the **Virtual monitor** tab, click **Install / apply resolution** (asks for administrator
 rights once) and place the new monitor where the screen physically is in *Windows Settings > Display*.
 
 **Close the vendor app (TURZX) and AIDA64 first**: only one program can use the screen at a time.
-TURZX Monitor releases the screen while streaming is stopped.
+TURZX Desktop Mode releases the screen while streaming is stopped.
 
 ## Usage
 
-`turzx-monitor-gui` opens the settings window and a tray icon. Closing the window keeps it running in
-the tray. Every change applies live and is saved to `%APPDATA%\TurzxMonitor\config.json`.
+`turzx-desktop-mode-gui` opens the settings window and a tray icon. Closing the window keeps it running in
+the tray. Every change applies live and is saved to `%APPDATA%\TurzxDesktopMode\config.json`.
 
 | Tab | Settings |
 |---|---|
@@ -52,22 +76,23 @@ the tray. Every change applies live and is saved to `%APPDATA%\TurzxMonitor\conf
 | Capture | monitor to show (automatic = the virtual one), max FPS, JPEG quality, cursor, aspect ratio |
 | Virtual monitor | driver status, install / change resolution / uninstall |
 | General | start with Windows, stream on launch, start minimized |
+| Support | Ko-fi and GitHub links, contribute or report an issue |
 
 Command line:
 
 ```text
-turzx-monitor                 settings window + tray (same as turzx-monitor gui)
-turzx-monitor run [--fps 60]  stream without UI
-turzx-monitor monitors        list monitors and their keys
-turzx-monitor devices         list connected screens
-turzx-monitor test-pattern    check the orientation
-turzx-monitor vdd status|install|uninstall [--width W --height H]
+turzx-desktop-mode                 settings window + tray (same as turzx-desktop-mode gui)
+turzx-desktop-mode run [--fps 60]  stream without UI
+turzx-desktop-mode monitors        list monitors and their keys
+turzx-desktop-mode devices         list connected screens
+turzx-desktop-mode test-pattern    check the orientation
+turzx-desktop-mode vdd status|install|uninstall [--width W --height H]
 ```
 
 ## Project layout
 
 ```text
-src/turzx_monitor/
+src/turzx_desktop_mode/
   protocol.py   USB protocol and Panel class (no UI, reusable on its own)
   capture.py    monitor enumeration, cursor, frame fitting/rotation/encoding
   service.py    MonitorService: capture + USB threads, reconnects, status
@@ -85,8 +110,8 @@ Using the screen from your own code:
 
 ```python
 from PIL import Image
-from turzx_monitor.capture import encode_frame, view_size
-from turzx_monitor.protocol import Panel
+from turzx_desktop_mode.capture import encode_frame, view_size
+from turzx_desktop_mode.protocol import Panel
 
 with Panel() as panel:
     panel.resync()
@@ -109,6 +134,31 @@ queue fills up and it stops accepting writes.
 .venv\Scripts\pytest
 ```
 
+## Support
+
+If you enjoy this project, you can support its development by buying me a coffee ☕ or starring the
+project on GitHub ⭐.
+
+Every coffee and every star helps me continue improving the app, adding new features, and maintaining
+future updates.
+
+<a href="https://ko-fi.com/X8X4LBFTT" target="_blank">
+  <img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" alt="Buy me a coffee on Ko-fi" height="36">
+</a>
+
+- ☕ [Buy me a coffee on Ko-fi](https://ko-fi.com/X8X4LBFTT)
+- ⭐ [Star this project on GitHub](https://github.com/unaigonzalezz/turzx-desktop-mode)
+
+The same links are in the app, in the **Support** tab and the tray menu.
+
+## Contributing
+
+Pull requests are welcome on [GitHub](https://github.com/unaigonzalezz/turzx-desktop-mode). Testing on
+other Turing / TURZX USB models is especially helpful: if you have one, please open an
+[issue](https://github.com/unaigonzalezz/turzx-desktop-mode/issues) with the result. For bigger changes,
+open an issue first to discuss what you would like to change. Commits follow
+[Conventional Commits](https://www.conventionalcommits.org/).
+
 ## Acknowledgements
 
 This project stands on the work of others:
@@ -129,4 +179,4 @@ Thanks to all of them!
 
 ## License
 
-GPL-3.0-or-later. Not affiliated with Turing / TURZX.
+MIT. Not affiliated with Turing / TURZX.
