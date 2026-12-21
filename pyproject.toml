@@ -7,7 +7,7 @@ name = "turzx-desktop-mode"
 dynamic = ["version"]
 description = "Use a Turing / TURZX USB smart screen (e.g. the 9.2\" bar) as an extended Windows monitor"
 readme = "README.md"
-license = "GPL-3.0-or-later"
+license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
 keywords = ["turing smart screen", "turzx", "usb display", "virtual monitor", "windows"]
