@@ -53,7 +53,7 @@ def configured_resolutions() -> list[tuple[int, int]]:
 
 
 def script_path() -> Path:
-    return Path(str(resources.files("turzx_monitor") / "resources" / "install_virtual_monitor.ps1"))
+    return Path(str(resources.files("turzx_desktop_mode") / "resources" / "install_virtual_monitor.ps1"))
 
 
 def run_elevated(*, width: int | None = None, height: int | None = None, uninstall: bool = False) -> int:

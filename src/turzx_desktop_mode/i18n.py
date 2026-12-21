@@ -2,7 +2,7 @@ from __future__ import annotations
 
 _STRINGS: dict[str, dict[str, str]] = {
     "en": {
-        "app_title": "TURZX Monitor",
+        "app_title": "TURZX Desktop Mode",
         "start": "Start", "stop": "Stop",
         "state.stopped": "Stopped",
         "state.connecting": "Connecting to the screen...",
@@ -37,7 +37,7 @@ _STRINGS: dict[str, dict[str, str]] = {
         "open_folder": "Open settings folder",
         "preview": "Preview",
         "tray.show": "Settings", "tray.quit": "Quit", "tray.brightness": "Brightness",
-        "already_running": "TURZX Monitor is already running (see the tray icon).",
+        "already_running": "TURZX Desktop Mode is already running (see the tray icon).",
     },
 }
 

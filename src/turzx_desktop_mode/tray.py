@@ -31,7 +31,7 @@ class TrayIcon:
             pystray.Menu.SEPARATOR,
             pystray.MenuItem(t("tray.quit"), ui(on_quit)),
         )
-        self.icon = pystray.Icon("turzx-monitor", winutil.app_icon(64, False), t("app_title"), menu)
+        self.icon = pystray.Icon("turzx-desktop-mode", winutil.app_icon(64, False), t("app_title"), menu)
 
     def start(self) -> None:
         self.icon.run_detached()

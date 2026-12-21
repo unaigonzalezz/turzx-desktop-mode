@@ -8,7 +8,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 _RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
-_RUN_VALUE = "TurzxMonitor"
+_RUN_VALUE = "TurzxDesktopMode"
+_LEGACY_RUN_VALUES = ("Turzxtend", "TurzxMonitor")
 
 
 def autostart_command() -> str:
@@ -16,7 +17,7 @@ def autostart_command() -> str:
     pythonw = exe.with_name("pythonw.exe")
     if pythonw.exists():
         exe = pythonw
-    return f'"{exe}" -m turzx_monitor gui --minimized'
+    return f'"{exe}" -m turzx_desktop_mode gui --minimized'
 
 
 def is_autostart_enabled() -> bool:
@@ -39,10 +40,28 @@ def set_autostart(enabled: bool) -> None:
                 pass
 
 
+def migrate_legacy_autostart() -> None:
+    # entries from earlier names launch a module that no longer exists
+    found = False
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, _RUN_KEY, 0, winreg.KEY_ALL_ACCESS) as k:
+            for value in _LEGACY_RUN_VALUES:
+                try:
+                    winreg.QueryValueEx(k, value)
+                    winreg.DeleteValue(k, value)
+                    found = True
+                except OSError:
+                    pass
+    except OSError:
+        return
+    if found:
+        set_autostart(True)
+
+
 _mutex = None
 
 
-def acquire_single_instance(name: str = "Local\\TurzxMonitorSingleton") -> bool:
+def acquire_single_instance(name: str = "Local\\TurzxDesktopModeSingleton") -> bool:
     global _mutex
     kernel32 = ctypes.windll.kernel32
     _mutex = kernel32.CreateMutexW(None, False, name)

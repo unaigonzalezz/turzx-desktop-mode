@@ -4,19 +4,30 @@ import dataclasses
 import json
 import logging
 import os
+import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 log = logging.getLogger(__name__)
 
-APP_NAME = "TurzxMonitor"
+APP_NAME = "TurzxDesktopMode"
+LEGACY_APP_NAMES = ("Turzxtend", "TurzxMonitor")  # earlier names, newest first
 ROTATIONS = (0, 90, 180, 270)
 
 
 def app_dir() -> Path:
-    base = os.environ.get("APPDATA") or str(Path.home() / ".config")
-    return Path(base) / APP_NAME
+    base = Path(os.environ.get("APPDATA") or str(Path.home() / ".config"))
+    new = base / APP_NAME
+    if not new.exists():
+        old = next((base / n for n in LEGACY_APP_NAMES if (base / n / "config.json").exists()), None)
+        if old:
+            try:
+                new.mkdir(parents=True)
+                shutil.copy2(old / "config.json", new / "config.json")
+            except OSError as exc:
+                log.warning("Cannot migrate settings from %s: %s", old, exc)
+    return new
 
 
 def default_config_path() -> Path:

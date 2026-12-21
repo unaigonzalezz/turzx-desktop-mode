@@ -1,4 +1,4 @@
-from turzx_monitor import protocol
+from turzx_desktop_mode import protocol
 
 
 def test_packet_layout_and_roundtrip():

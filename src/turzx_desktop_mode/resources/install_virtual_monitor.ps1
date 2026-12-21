@@ -1,5 +1,5 @@
 # installs, reconfigures or removes the virtual display driver with a mode matching the screen.
-# must run as administrator; log in %TEMP%\turzx_virtual_monitor.log
+# must run as administrator; log in %TEMP%\turzx_desktop_mode_vdd.log
 param(
     [int]$Width = 1920,
     [int]$Height = 462,
@@ -7,7 +7,7 @@ param(
     [switch]$Uninstall
 )
 $ErrorActionPreference = 'Stop'
-Start-Transcript -Path (Join-Path $env:TEMP 'turzx_virtual_monitor.log') -Force | Out-Null
+Start-Transcript -Path (Join-Path $env:TEMP 'turzx_desktop_mode_vdd.log') -Force | Out-Null
 $code = 0
 try {
     $pkgRoot = "$env:LOCALAPPDATA\Microsoft\WinGet\Packages"

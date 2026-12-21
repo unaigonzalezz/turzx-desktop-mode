@@ -2,7 +2,7 @@ import io
 
 from PIL import Image
 
-from turzx_monitor import capture
+from turzx_desktop_mode import capture
 
 
 def mon(key, w, h, virtual=False, primary=False, left=0):
@@ -40,3 +40,4 @@ def test_encode_frame_rotates_to_native():
     view = capture.test_pattern((1920, 462))
     jpeg = capture.encode_frame(view, 270, 80)
     assert Image.open(io.BytesIO(jpeg)).size == (462, 1920)
+

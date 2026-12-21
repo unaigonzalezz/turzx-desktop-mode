@@ -18,16 +18,16 @@ def _setup_logging(verbose: bool, to_file: bool) -> None:
     if to_file:
         app_dir().mkdir(parents=True, exist_ok=True)
         handlers.append(logging.handlers.RotatingFileHandler(
-            app_dir() / "turzx-monitor.log", maxBytes=1_000_000, backupCount=2, encoding="utf-8"))
+            app_dir() / "turzx-desktop-mode.log", maxBytes=1_000_000, backupCount=2, encoding="utf-8"))
     logging.basicConfig(level=logging.DEBUG if verbose else logging.INFO, handlers=handlers,
                         format="%(asctime)s %(levelname)s %(name)s: %(message)s", datefmt="%H:%M:%S")
 
 
 def _parser() -> argparse.ArgumentParser:
-    ap = argparse.ArgumentParser(prog="turzx-monitor",
+    ap = argparse.ArgumentParser(prog="turzx-desktop-mode",
                                  description="Use a Turing/TURZX USB smart screen as a Windows monitor.")
     ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
-    ap.add_argument("--config", type=Path, help="config file (default: %%APPDATA%%\\TurzxMonitor\\config.json)")
+    ap.add_argument("--config", type=Path, help="config file (default: %%APPDATA%%\\TurzxDesktopMode\\config.json)")
     ap.add_argument("-v", "--verbose", action="store_true")
     sub = ap.add_subparsers(dest="command")
 
@@ -101,7 +101,7 @@ def main(argv: list[str] | None = None) -> int:
         vm = config.virtual_monitor
         code = vdd.run_elevated(width=args.width or vm.width, height=args.height or vm.height,
                                 uninstall=args.action == "uninstall")
-        print("ok" if code == 0 else f"failed ({code}); log: %TEMP%\\turzx_virtual_monitor.log")
+        print("ok" if code == 0 else f"failed ({code}); log: %TEMP%\\turzx_desktop_mode_vdd.log")
         return 0 if code == 0 else 1
     return 2
 
@@ -127,7 +127,7 @@ def run_headless(config: AppConfig, args) -> int:
         while True:
             time.sleep(5)
             st = service.status()
-            logging.getLogger("turzx_monitor").info("%s %s %.1f fps", st.state.value, st.detail, st.fps)
+            logging.getLogger("turzx_desktop_mode").info("%s %s %.1f fps", st.state.value, st.detail, st.fps)
     except KeyboardInterrupt:
         pass
     finally:
@@ -144,6 +144,7 @@ def run_gui(config: AppConfig, config_path: Path | None, minimized: bool) -> int
     if not winutil.acquire_single_instance():
         winutil.message_box(i18n.t("already_running"), i18n.t("app_title"))
         return 1
+    winutil.migrate_legacy_autostart()
 
     service = MonitorService(config)
     window: SettingsWindow
